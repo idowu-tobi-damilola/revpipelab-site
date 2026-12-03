@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IDOWU OLUWATOBI | B2B Lead Gen & Automation Engineer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= CSS VARIABLES (WHITE/DARK MODE) ================= */
+        :root {
+            --bg-primary: #0b0d1b;
+            --bg-secondary: #111425;
+            --bg-card: #181c32;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a5b8;
+            --accent: #00d2ff;
+            --accent-hover: #00a3cc;
+            --border-color: #2a2e45;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --nav-bg: rgba(11, 13, 27, 0.85);
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8f9fc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0b0d1b;
+            --text-secondary: #5a5f73;
+            --accent: #007bff;
+            --accent-hover: #0056b3;
+            --border-color: #e1e4ea;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --nav-bg: rgba(248, 249, 252, 0.85);
+        }
+
+        /* ================= GLOBAL RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ================= ANIMATIONS ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ================= NAVBAR ================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: background var(--transition-speed);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0d1b !important;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent) !important;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            transition: 0.3s;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+            border-radius: 50%;
+        }
+        [data-theme="light"] .hero-bg-glow {
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.05) 0%, transparent 70%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        .hero-text h1 span { color: var(--accent); }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .trust-signals {
+            display: flex;
+            gap: 24px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .trust-signals i { color: #00c851; margin-right: 6px; }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .code-window {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .code-header {
+            background: rgba(0,0,0,0.2);
+            padding: 12px 16px;
+            display: flex;
+            gap: 8px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+        .code-content {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            overflow-x: auto;
+        }
+        .code-content .keyword { color: #c678dd; }
+        .code-content .string { color: #98c379; }
+        .code-content .func { color: #61afef; }
+        .code-content .comment { color: #5c6370; font-style: italic; }
+
+        /* ================= SERVICES SECTION ================= */
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .service-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ================= PORTFOLIO / PROOF ================= */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .portfolio-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+        .portfolio-card:hover { transform: scale(1.02); }
+        .portfolio-img {
+            height: 200px;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+        }
+        .portfolio-info { padding: 24px; }
+        .portfolio-info h3 { margin-bottom: 8px; }
+        .portfolio-info p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ================= HIRE ME MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            padding: 40px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            box-shadow: var(--shadow);
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .close-modal {
+            position: absolute;
+            top: 16px; right: 16px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            background: none; border: none;
+        }
+        .close-modal:hover { color: var(--text-primary); }
+        .modal-box h2 { margin-bottom: 16px; }
+        .modal-box p { color: var(--text-secondary); margin-bottom: 24px; }
+
+        /* ================= FOOTER ================= */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p { color: var(--text-secondary); margin-top: 16px; }
+        .footer-links h4 { margin-bottom: 16px; }
+        .footer-links ul li { margin-bottom: 8px; }
+        .footer-links a { color: var(--text-secondary); transition: color 0.2s; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { margin: 0 auto 40px; }
+            .hero-cta { justify-content: center; }
+            .trust-signals { justify-content: center; }
+            .hero-visual { display: none; } /* Hide code window on mobile */
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 2rem; }
+            .hero-cta { flex-direction: column; }
+            .btn-primary { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">RevPipeLab</a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#proof">Proof</a>
+                <a href="#contact" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Book Audit</a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <header class="hero" id="home">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-grid">
+            <div class="hero-text reveal-left">
+                <div class="trust-signals" style="margin-bottom: 20px;">
+                    <span><i class="fas fa-check-circle"></i> Verified B2B Data</span>
+                    <span><i class="fas fa-check-circle"></i> Real-Time CRM Sync</span>
+                </div>
+                <h1>Stop Losing <span>Revenue</span> to Manual Data Entry.</h1>
+                <p>Custom Python and AI revenue infrastructure for B2B agencies and SaaS teams. Source verified leads, qualify replies in seconds, and fill your calendar—without monthly SaaS bloat.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary">Book a 15-Min Pipeline Audit</a>
+                    <a href="#proof" style="color: var(--text-secondary); font-weight: 600;">View Proof <i class="fas fa-arrow-right" style="margin-left: 6px;"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual reveal-right">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="code-content">
+                        <span class="comment"># revpipelab.py - Global B2B Engine</span><br>
+                        <span class="keyword">import</span> <span class="func">requests</span>, <span class="func">openai</span><br><br>
+                        <span class="keyword">def</span> <span class="func">get_target_founders</span>():<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;payload = {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"location"</span>: [<span class="string">"US"</span>, <span class="string">"UK"</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"title"</span>: [<span class="string">"Founder"</span>, <span class="string">"CEO"</span>],<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"size"</span>: <span class="string">"1-20"</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="func">requests</span>.post(<span class="string">"https://api.apollo.io"</span>, json=payload)<br><br>
+                        <span class="comment"># AI Personalization Pipeline</span><br>
+                        <span class="keyword">def</span> <span class="func">personalize_email</span>(lead):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="func">openai</span>.ChatCompletion.create(...)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The 3-Step No-Noise System</h2>
+                <p>Zero fluff. Strictly USD. Built for US/UK B2B Founders.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>1. Target List Building</h3>
+                    <p>I scrape and verify 50+ US/UK founders (Marketing Agencies, B2B SaaS, Recruiting) with 1-20 employees. Small enough that the founder reads their own email.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-robot"></i></div>
+                    <h3>2. AI Outbound Engine</h3>
+                    <p>Python + OpenAI generates hyper-personalized cold emails based on their recent LinkedIn posts. No templates. Just high-converting, 1-to-1 outreach.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>3. Zero-Friction Closing</h3>
+                    <p>I close deals via Upwork Direct Contracts. 0 Connects for you, 5% fee for me. You get a pre-vetted pipeline without the hiring headache.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>4. CRM & API Sync</h3>
+                    <p>Real-time data routing into HubSpot, Salesforce, or Airtable. I fix the "Vanishing Act" of leads and end copy-paste hell for your sales team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROOF SECTION ================= -->
+    <section class="section" id="proof" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Built & Deployed</h2>
+                <p>Real systems, not just Figma mockups.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-img">
+                        <i class="fas fa-code" style="font-size: 3rem; opacity: 0.3;"></i>
+                        <span style="position: absolute; margin-top: 60px;">Global_B2B_Lead_Gen_Engine</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Python Lead Gen Engine</h3>
+                        <p>High-performance scraping pipeline. Real-time data sourcing from Apollo, LinkedIn, and public directories.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-img">
+                        <i class="fas fa-project-diagram" style="font-size: 3rem; opacity: 0.3;"></i>
+                        <span style="position: absolute; margin-top: 60px;">n8n & HubSpot Sync</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>CRM Automation Flow</h3>
+                        <p>Automated lead routing, deduplication, and SMS/Email alerts using n8n, Make, and HubSpot API.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-img">
+                        <i class="fas fa-envelope-open-text" style="font-size: 3rem; opacity: 0.3;"></i>
+                        <span style="position: absolute; margin-top: 60px;">AI Cold Outreach</span>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Personalized Outbound</h3>
+                        <p>OpenAI-powered email generation that reads like a human wrote it. 40%+ open rates on US/UK founders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">RevPipeLab</a>
+                    <p>Automate pipelines that rescue dropped leads and turn them into revenue. Built for scale, strictly USD.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Lead Generation</a></li>
+                        <li><a href="#">CRM Automation</a></li>
+                        <li><a href="#">API Integrations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:idowu.damilola.tobi@gmail.com"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Email</a></li>
+                        <li><a href="https://www.linkedin.com/in/idowu-tobi-a67199264/" target="_blank"><i class="fab fa-linkedin" style="margin-right: 8px;"></i>LinkedIn</a></li>
+                        <li><a href="https://github.com/idowu-tobi-damilola" target="_blank"><i class="fab fa-github" style="margin-right: 8px;"></i>GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IDOWU OLUWATOBI. All rights reserved. | Designed to Convert.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= HIRE ME MODAL ================= -->
+    <div class="modal-overlay" id="hireModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2>Ready to Scale?</h2>
+            <p>Send me a message with your biggest lead leak right now, and I will tell you exactly what to fix in 24 hours.</p>
+            <a href="mailto:idowu.damilola.tobi@gmail.com" class="btn-primary" style="display: block; text-align: center;">Send Email Now</a>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // --- 1. THEME TOGGLE (WHITE / DARK MODE) ---
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+
+        // Check local storage for theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            updateIcon(savedTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'light') {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // --- 2. SMOOTH SCROLL REVEAL ANIMATIONS ---
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add a slight stagger delay based on index
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100); 
+                }
+            });
+        }, {
+            threshold: 0.1 // Trigger when 10% of element is visible
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // --- 3. MODAL LOGIC (HIRE ME) ---
+        const modal = document.getElementById('hireModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Open modal via the CTA button
+        document.querySelectorAll('a[href="#contact"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('active');
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Close on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // --- 4. MOBILE MENU TOGGLE ---
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'var(--bg-primary)';
+                navLinks.style.padding = '20px';
+                navLinks.style.borderBottom = '1px solid var(--border-color)';
+            }
+        });
+    </script>
+</body>
+</html>
